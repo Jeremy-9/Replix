@@ -20,6 +20,21 @@
         .glow {
             box-shadow: 0 0 40px rgba(102, 126, 234, 0.4);
         }
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.8);
+        }
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
     </style>
 </head>
 <body class="bg-gray-950 text-white">
@@ -49,13 +64,37 @@
                 <a href="#waitlist" class="glow bg-gradient-to-r from-purple-600 to-blue-600 text-white font-bold px-8 py-4 rounded-xl text-lg hover:scale-105 transition-transform">
                     Join Waitlist - It's Free
                 </a>
-                <a href="tool.html" class="bg-gray-800 text-white font-bold px-8 py-4 rounded-xl text-lg border-2 border-gray-700 hover:border-purple-600 transition-colors">
+                <button onclick="showToolModal()" class="bg-gray-800 text-white font-bold px-8 py-4 rounded-xl text-lg border-2 border-gray-700 hover:border-purple-600 transition-colors">
                     Try Free Tool Now
-                </a>
+                </button>
             </div>
             
             <div class="text-gray-500 text-sm">
                 Built by <a href="https://x.com/jack_xx9" target="_blank" class="text-purple-400 hover:text-purple-300">@jack_xx9</a> • Growing from 2,000+ followers using Replix
+            </div>
+        </div>
+    </div>
+
+    <!-- Tool Access Modal -->
+    <div id="toolModal" class="modal">
+        <div class="bg-gray-900 rounded-2xl p-8 max-w-md mx-4 border-2 border-purple-500 relative">
+            <button onclick="closeToolModal()" class="absolute top-4 right-4 text-gray-400 hover:text-white text-2xl">×</button>
+            <div class="text-center">
+                <div class="text-5xl mb-4">🔑</div>
+                <h3 class="text-2xl font-bold mb-4">Get Free Tool Access</h3>
+                <p class="text-gray-400 mb-6">
+                    DM <a href="https://x.com/jack_xx9" target="_blank" class="text-purple-400 hover:text-purple-300 font-bold">@jack_xx9</a> on X/Twitter for instant access to the free reply generator.
+                </p>
+                <a 
+                    href="https://x.com/messages/compose?recipient_id=jack_xx9" 
+                    target="_blank"
+                    class="block bg-gradient-to-r from-purple-600 to-blue-600 text-white font-bold py-3 px-6 rounded-lg hover:scale-105 transition-transform"
+                >
+                    Send DM on X
+                </a>
+                <p class="text-sm text-gray-500 mt-4">
+                    Or join the waitlist below for Pro automation
+                </p>
             </div>
         </div>
     </div>
@@ -178,9 +217,9 @@
                             <span class="text-gray-500">No automation</span>
                         </li>
                     </ul>
-                    <a href="tool.html" class="block text-center bg-gray-700 hover:bg-gray-600 text-white font-bold py-3 px-6 rounded-lg transition-colors">
-                        Try Free Tool
-                    </a>
+                    <button onclick="showToolModal()" class="block w-full text-center bg-gray-700 hover:bg-gray-600 text-white font-bold py-3 px-6 rounded-lg transition-colors">
+                        Get Free Access
+                    </button>
                 </div>
                 
                 <div class="bg-gradient-to-br from-purple-900/50 to-blue-900/50 p-8 rounded-2xl border-2 border-purple-500 relative">
@@ -268,6 +307,20 @@
     </footer>
 
     <script>
+        function showToolModal() {
+            document.getElementById('toolModal').classList.add('active');
+        }
+
+        function closeToolModal() {
+            document.getElementById('toolModal').classList.remove('active');
+        }
+
+        document.getElementById('toolModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeToolModal();
+            }
+        });
+
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
             anchor.addEventListener('click', function (e) {
                 e.preventDefault();
